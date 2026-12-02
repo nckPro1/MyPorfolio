@@ -1,0 +1,685 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyễn Chí Kiên — Frontend &amp; Software Engineer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#4D8EFF',
+        'on-primary-container': '#001C46',
+        'secondary': '#B1C6F9',
+        'on-secondary': '#182F59',
+        'secondary-container': '#304671',
+        'on-secondary-container': '#9FB5E7',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'success': '#34D399',
+        'on-success': '#003824',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#101319',
+        'on-background': '#E1E2E9',
+        'surface': '#101319',
+        'surface-container-lowest': '#0B0E13',
+        'surface-container-low': '#191C21',
+        'surface-container': '#1D2025',
+        'surface-container-high': '#272A2F',
+        'surface-container-highest': '#32353A',
+        'on-surface': '#E1E2E9',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#424754',
+        'inverse-surface': '#E1E2E9',
+        'inverse-on-surface': '#2E3036',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm font-label text-title-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+          <span class="w-2.5 h-2.5 rounded-sm bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="title-md">kien.dev</span>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#projects" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Dự án</a>
+          <a href="#experience" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Kinh nghiệm</a>
+          <a href="#skills" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Kỹ năng</a>
+          <a href="#writing" class="font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Ghi chú</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openCvModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary font-body text-label-lg rounded-md transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Xem CV</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-section flex flex-col gap-section">
+
+      <!-- Editorial Split Hero -->
+      <section aria-label="Giới thiệu" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: chip-with-icon -->
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container-low text-success border border-outline-variant rounded font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-md">Sẵn sàng nhận việc</span>
+            </span>
+            <span class="font-label text-label-md text-outline px-gutter-sm py-gutter-xs border border-outline-variant rounded-sm bg-surface-container-lowest" data-design-text-token="label-md">
+              Web · Fullstack AI
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Nguyễn Chí Kiên
+            </h1>
+            <p class="font-headline text-headline-md text-primary text-balance" data-design-text-token="headline-md">
+              Kỹ sư phần mềm tập trung vào Web &amp; sản phẩm tích hợp AI.
+            </p>
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Tốt nghiệp Kỹ thuật Phần mềm tại ĐH FPT Hà Nội với kinh nghiệm thực chiến xây dựng giao diện React.js / Vue 3, kiến trúc Spring Boot và triển khai hệ thống RAG trên AWS.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary font-body text-label-lg rounded-md transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span data-design-text-token="label-lg">Xem dự án tiêu biểu</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-low text-on-surface border border-outline-variant font-body text-label-lg rounded-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span data-design-text-token="label-lg">Liên hệ tuyển dụng</span>
+            </a>
+
+            <a href="https://github.com/nckPro1" target="_blank" rel="noopener noreferrer" aria-label="Mở GitHub cá nhân" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm text-on-surface-variant hover:text-primary font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+              <span>GitHub</span>
+            </a>
+          </div>
+
+          <!-- Compact Quick Facts Strip -->
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">HỌC VẤN</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">GPA 3.1 / 4.0</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">ĐH FPT (2022–2026)</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">NGOẠI NGỮ</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">JLPT N3 · IELTS 6.0 (2022)</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Làm việc chuẩn Nhật</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">KINH NGHIỆM</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ISS-J &amp; FPT Japan</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Production AWS &amp; Web</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait & Identity Card -->
+        <aside class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+          <div class="overflow-hidden rounded-sm border border-outline-variant bg-surface-container-lowest">
+            <img src="avatar/myavar-web.jpg" alt="Chân dung Nguyễn Chí Kiên — Kỹ sư phần mềm" class="w-full aspect-[4/5] object-cover object-top">
+          </div>
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-xs">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nguyễn Chí Kiên</span>
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Hòa Xuân, Đà Nẵng</span>
+            </div>
+            <button type="button" onclick="copyEmail(this)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-primary hover:border-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Featured Projects (Bento Grid) -->
+      <section id="projects" class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-outline-variant">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Dự án thực tế
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Các sản phẩm Web, Mobile và tích hợp AI đã xây dựng.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Bento Project Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Project 1: E-Soudan System (Featured Wide Card) -->
+          <article data-category="frontend ai" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card lg:col-span-12 bg-surface-container-low border border-outline-variant rounded p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="lg:col-span-5 overflow-hidden rounded-sm border border-outline-variant bg-surface-container-lowest self-center">
+              <img src="product/e-soudan.jpg" alt="Giao diện hệ thống E-Soudan System" data-zoom class="w-full aspect-[1920/907] object-cover cursor-zoom-in">
+            </div>
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">11/2026 · PRODUCTION</span>
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">E-Soudan System</h3>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm">
+                    <a href="https://github.com/nckPro1/E-Soudan.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container border border-outline-variant rounded-md font-body text-label-lg text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                      <span>GitHub</span>
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                    </a>
+                    <a href="https://54-179-216-117.sslip.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary rounded-md font-body text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                      <span>Xem Demo</span>
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                    </a>
+                  </div>
+                </header>
+
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Nền tảng làm việc nội bộ đa ngôn ngữ (Việt, Anh, Nhật) tích hợp quản lý công việc, chat nhóm, lịch và họp video. Xây dựng trợ lý RAG phân quyền theo người dùng trên Claude API (LangChain4j) với SSE streaming, chống prompt-injection và giới hạn token tự động.
+                </p>
+              </div>
+
+              <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Vue 3</span>
+                <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Spring Boot</span>
+                <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Claude RAG</span>
+                <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">PostgreSQL</span>
+                <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Terraform · AWS</span>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Project 2: KATAK Coffee System -->
+          <article data-category="frontend" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card lg:col-span-6 bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-outline h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">01/2026 – 04/2026 · PRODUCTION</span>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">KATAK Coffee System</h3>
+                </div>
+                <a href="https://docs.google.com/document/d/1eB-Oz72G7QDBqz4hCKmjA3_UU1vXDoZM/edit?rtpof=true&amp;sd=true&amp;tab=t.0" target="_blank" rel="noopener noreferrer" aria-label="Mở tài liệu dự án KATAK Coffee" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container border border-outline-variant rounded-md font-body text-label-lg text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span>Tài liệu</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                </a>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Nền tảng quản lý sản xuất, chuỗi cung ứng và kinh doanh cà phê (nhóm 4 người): truy xuất nguồn gốc lô hàng, tồn kho, bán hàng, tính thuế, chiết khấu hàng tháng và dashboard điều hành. Vai trò Backend &amp; DevOps: xây dựng REST API Spring Boot, xác thực JWT và OTP, tích hợp thanh toán PayOS, đóng gói Docker và CI/CD bằng GitHub Actions lên AWS và Cloudflare Pages.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Spring Boot</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">PostgreSQL · Supabase</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">React · TypeScript</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">PayOS</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Docker</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">GitHub Actions</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">AWS · Cloudflare</span>
+            </footer>
+          </article>
+
+          <!-- Project 3: E-Car System -->
+          <article data-category="frontend ai" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card lg:col-span-6 bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-outline h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="overflow-hidden rounded-sm border border-outline-variant bg-surface-container-lowest">
+                <img src="product/e-car-web.jpg" alt="Màn hình chi tiết đơn thuê xe của E-Car Management System" data-zoom class="w-full aspect-[1901/911] object-cover cursor-zoom-in">
+              </div>
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">08/2026 – 11/2026 · PRODUCTION</span>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">E-Car Management System</h3>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">directions_car</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Vận hành và triển khai hệ thống quản lý xe điện với phân quyền RBAC trên hạ tầng AWS Production (VPC, EC2, ALB, WAF, RDS). Thiết lập Cypress E2E testing tự động và quản trị Linux server qua PM2.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Vue.js</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Node.js</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">Cypress E2E</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md" data-design-text-token="label-md">AWS Production</span>
+            </footer>
+          </article>
+
+          <!-- Project 4: Food Delivery -->
+          <article class="project-card lg:col-span-12 bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-primary tabular-nums">10/2025 – 12/2025 · LOCALHOST</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Food Delivery App</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                <a href="https://github.com/nckPro1/Android_Frontend" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container border border-outline-variant rounded-md font-body text-label-lg text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span>Android</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                </a>
+                <a href="https://github.com/nckPro1/Food_Delivery" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container border border-outline-variant rounded-md font-body text-label-lg text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span>Backend</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                </a>
+                </div>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Ứng dụng đặt món trên Android kèm backend Spring Boot và trang quản trị: đăng nhập email OTP hoặc Google, giỏ hàng và tuỳ chọn món, mã giảm giá, tính phí giao hàng theo địa chỉ, theo dõi đơn, thanh toán VNPay, đánh giá, chat và thông báo đẩy qua Firebase.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md">Android · Java</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md">Retrofit</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md">Spring Boot</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md">PostgreSQL</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md">Thymeleaf</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md">Firebase</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md">VNPay Sandbox</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md">Docker</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Work Experience & Education -->
+      <section id="experience" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pt-gutter-md border-t border-outline-variant">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Kinh nghiệm &amp; Học vấn
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Làm việc trong quy trình phát triển phần mềm tiêu chuẩn Nhật Bản (Ho-Ren-So) từ thực tập sinh đến vận hành hệ thống thực tế.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <!-- Experience 1 -->
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">ISS-J Company — Software Engineer</h3>
+              <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">08/2026 – 11/2026</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Triển khai và vận hành E-Car System (Vue.js, Node.js/Express, MySQL) với RBAC trên AWS Production. Quản lý server qua bastion host, viết Cypress E2E test và phối hợp đa nhóm theo chuẩn Ho-Ren-So.
+            </p>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">FPT Japan Holdings — Software Engineer Intern (OJT)</h3>
+              <span class="font-label text-label-md text-outline tabular-nums" data-design-text-token="label-md">01/2025 – 04/2025</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Hoàn thành chương trình đào tạo kỹ sư phần mềm chuyên sâu tại Nhật Bản, hỗ trợ kỹ sư senior phát triển và kiểm thử các module Java theo quy trình doanh nghiệp.
+            </p>
+          </div>
+
+          <!-- Education -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Đại học FPT Hà Nội — Kỹ thuật Phần mềm</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chứng chỉ: JLPT N3 · IELTS 6.0 (2022)</p>
+            </div>
+            <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">2022 – 2026 · GPA 3.1/4.0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills Matrix -->
+      <section id="skills" class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Kỹ năng kỹ thuật
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Công nghệ sử dụng thường xuyên trong phát triển Frontend, Backend và tích hợp LLM.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Skill Group 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Frontend &amp; Web UI</h3>
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">PRIMARY</span>
+            </header>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">React.js</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Vue.js (Vue 3)</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">JavaScript</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">HTML5 / CSS3</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Cypress E2E</span>
+            </div>
+          </article>
+
+          <!-- Skill Group 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Backend &amp; Database</h3>
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">ARCHITECTURE</span>
+            </header>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Java · Spring Boot</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Python · FastAPI</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Node.js (Express)</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">PostgreSQL</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Supabase · MySQL</span>
+            </div>
+          </article>
+
+          <!-- Skill Group 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AI &amp; Cloud DevOps</h3>
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">PRODUCTION</span>
+            </header>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Claude API · RAG</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">LangChain</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">AWS (EC2/RDS/WAF)</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Docker · Terraform</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant rounded-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">GitHub Actions</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Technical Writing / Notes -->
+      <section id="writing" class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Ghi chú kỹ thuật
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Chia sẻ kinh nghiệm thực tế khi xây dựng giao diện Web và tích hợp AI vào sản phẩm.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Article 1 -->
+          <button type="button" onclick="openArticleModal(0)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full text-left bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tối ưu SSE Streaming cho giao diện chat AI trên Vue 3</h3>
+              <p class="font-label text-label-md text-outline tabular-nums" data-design-text-token="label-md">5 phút đọc · Frontend &amp; LLM</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <!-- Article 2 -->
+          <button type="button" onclick="openArticleModal(1)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full text-left bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Thiết kế phân quyền RBAC trên Frontend React.js &amp; Spring Boot</h3>
+              <p class="font-label text-label-md text-outline tabular-nums" data-design-text-token="label-md">4 phút đọc · Architecture</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <!-- Article 3 -->
+          <button type="button" onclick="openArticleModal(2)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full text-left bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tự động hóa triển khai với Terraform &amp; GitHub Actions OIDC</h3>
+              <p class="font-label text-label-md text-outline tabular-nums" data-design-text-token="label-md">6 phút đọc · AWS DevOps</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Contact Footer CTA -->
+      <section id="contact" class="bg-surface-container-low border border-outline-variant rounded p-gutter-xl flex justify-center">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="mailto:kien2862004@gmail.com" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary font-body text-label-lg rounded-md hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span>kien2862004@gmail.com</span>
+          </a>
+          <button type="button" onclick="openCvModal()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container border border-outline-variant text-on-surface font-body text-label-lg rounded-md hover:border-outline transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span>Tóm tắt CV</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-md text-outline" data-design-text-token="label-md">
+          © 2026 Nguyễn Chí Kiên · Hòa Xuân, Đà Nẵng
+        </span>
+        <div class="flex items-center gap-gutter-lg font-label text-label-md text-on-surface-variant">
+          <span class="tabular-nums" data-design-text-token="label-md">+84-934883906</span>
+          <a href="https://github.com/nckPro1" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- CV Summary Modal -->
+  <div id="cvModal" class="hidden fixed inset-0 z-50 bg-surface-container-lowest/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="bg-surface-container border border-outline-variant rounded max-w-xl w-full p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 id="cvModalTitle" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Hồ sơ tóm tắt — Nguyễn Chí Kiên</h3>
+          <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Software Engineer · ĐH FPT Hà Nội (GPA 3.1/4.0)</span>
+        </div>
+        <button type="button" onclick="closeCvModal()" aria-label="Đóng cửa sổ" class="p-gutter-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-gutter-md font-body text-body-md text-on-surface-variant">
+        <p data-design-text-token="body-md">
+          Kỹ sư phần mềm có kinh nghiệm thực tế về React.js, Vue 3, Java Spring Boot, PostgreSQL và triển khai hệ thống trên AWS (EC2, RDS, Terraform, Docker).
+        </p>
+        <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs font-label text-label-md">
+          <span class="text-on-surface">Email: kien2862004@gmail.com</span>
+          <span class="text-on-surface tabular-nums">SĐT: +84-934883906</span>
+          <span class="text-on-surface">Chứng chỉ: JLPT N3 · IELTS 6.0 (2022)</span>
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeCvModal()" class="px-gutter-lg py-gutter-sm bg-primary text-on-primary font-body text-label-lg rounded-md hover:bg-primary-container hover:text-on-primary-container" data-design-text-token="label-lg">
+          Đóng
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 bg-surface-container-lowest/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+    <div class="bg-surface-container border border-outline-variant rounded max-w-xl w-full p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="articleModalMeta" class="font-label text-label-md text-primary"></span>
+          <h3 id="articleModalTitle" class="font-headline text-headline-md text-on-surface"></h3>
+        </div>
+        <button type="button" onclick="closeArticleModal()" aria-label="Đóng bài viết" class="p-gutter-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+      <p id="articleModalBody" class="font-body text-body-md text-on-surface-variant text-pretty"></p>
+      <footer class="flex items-center justify-end">
+        <button type="button" onclick="closeArticleModal()" class="px-gutter-lg py-gutter-sm bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-lg rounded-md hover:border-outline" data-design-text-token="label-lg">
+          Đóng bài viết
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Image Zoom Popup -->
+  <dialog id="imageModal" aria-label="Xem ảnh phóng to" class="m-auto p-0 bg-transparent max-w-[95vw] max-h-[95vh] backdrop:bg-surface-container-lowest/90 cursor-zoom-out">
+    <img id="imageModalImg" src="" alt="" class="block max-w-[95vw] max-h-[90vh] w-auto h-auto rounded border border-outline-variant">
+    <button type="button" aria-label="Đóng ảnh" class="fixed top-gutter-md right-gutter-md p-gutter-sm bg-surface-container text-on-surface border border-outline-variant rounded-md hover:border-outline">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+  </dialog>
+
+  <script>
+    const articles = [
+      {
+        meta: '5 phút đọc · Frontend & LLM',
+        title: 'Tối ưu SSE Streaming cho giao diện chat AI trên Vue 3',
+        body: 'Khi tích hợp trợ lý RAG trên dự án E-Soudan, việc dùng Server-Sent Events (SSE) kết hợp buffer chunk giúp giảm độ trễ cảm nhận của người dùng xuống dưới 300ms. Bài viết tóm tắt cách xử lý reconnect, hủy request bằng AbortController và giữ cuộn trang mượt mà khi token đổ về liên tục.'
+      },
+      {
+        meta: '4 phút đọc · Architecture',
+        title: 'Thiết kế phân quyền RBAC trên Frontend React.js & Spring Boot',
+        body: 'Trong hệ thống KATAK Coffee và E-Car, phân quyền không chỉ nằm ở ẩn/hiện nút bấm trên UI mà cần đồng bộ với JWT claims và Route Guards. Kinh nghiệm thực tế khi tách permission hooks và xử lý token refresh an toàn.'
+      },
+      {
+        meta: '6 phút đọc · AWS DevOps',
+        title: 'Tự động hóa triển khai với Terraform & GitHub Actions OIDC',
+        body: 'Thay vì lưu AWS Access Key tĩnh trong GitHub Secrets, sử dụng OIDC federation giúp pipeline CI/CD an toàn hơn. Kết hợp lịch bật/tắt EC2 và RDS tự động ngoài giờ làm việc giúp tối ưu chi phí vận hành cho các dự án thực tế.'
+      }
+    ];
+
+    function openCvModal() {
+      document.getElementById('cvModal').classList.remove('hidden');
+    }
+
+    function closeCvModal() {
+      document.getElementById('cvModal').classList.add('hidden');
+    }
+
+    function openArticleModal(idx) {
+      const item = articles[idx];
+      if (!item) return;
+      document.getElementById('articleModalMeta').textContent = item.meta;
+      document.getElementById('articleModalTitle').textContent = item.title;
+      document.getElementById('articleModalBody').textContent = item.body;
+      document.getElementById('articleModal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.add('hidden');
+    }
+
+    function copyEmail(btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('kien2862004@gmail.com').catch(() => {});
+      }
+      const label = btn.querySelector('span:last-child');
+      if (label) {
+        const old = label.textContent;
+        label.textContent = 'Đã sao chép';
+        setTimeout(() => { label.textContent = old; }, 1600);
+      }
+    }
+
+    const imageModal = document.getElementById('imageModal');
+    const imageModalImg = document.getElementById('imageModalImg');
+
+    function openImageModal(img) {
+      imageModalImg.src = img.src;
+      imageModalImg.alt = img.alt;
+      imageModal.showModal();
+    }
+
+    // Bấm bất kỳ đâu để đóng; phím Esc do <dialog> tự xử lý
+    imageModal.addEventListener('click', () => imageModal.close());
+
+    document.querySelectorAll('img[data-zoom]').forEach(img => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.title = 'Bấm để phóng to';
+      img.addEventListener('click', () => openImageModal(img));
+      img.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openImageModal(img);
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
